@@ -28,3 +28,22 @@ document.getElementById("subscribeForm").addEventListener("submit", function(e) 
   alert("Thanks for subscribing: " + email);
   this.reset();
 });
+
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.highlight');
+
+  reveals.forEach((el) => {
+    const windowHeight = window.innerHeight;
+    const elementTop = el.getBoundingClientRect().top;
+    const elementVisible = 100; 
+
+    if (elementTop < windowHeight - elementVisible) {
+      el.classList.add("reveal");
+    } else {
+      el.classList.remove("reveal");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
